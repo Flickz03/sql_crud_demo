@@ -30,10 +30,11 @@ Partial Class Form1
         Me.TextBoxEmail = New System.Windows.Forms.TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Button1 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
+        Me.ReadButton = New System.Windows.Forms.Button()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.TextBoxHiddenID = New System.Windows.Forms.TextBox()
         Me.ButtonUpdate = New System.Windows.Forms.Button()
+        Me.DeLeteButton = New System.Windows.Forms.Button()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -103,14 +104,14 @@ Partial Class Form1
         Me.Button1.Text = "Create (Insert Data)"
         Me.Button1.UseVisualStyleBackColor = True
         '
-        'Button2
+        'ReadButton
         '
-        Me.Button2.Location = New System.Drawing.Point(201, 334)
-        Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(147, 23)
-        Me.Button2.TabIndex = 8
-        Me.Button2.Text = "Read"
-        Me.Button2.UseVisualStyleBackColor = True
+        Me.ReadButton.Location = New System.Drawing.Point(48, 288)
+        Me.ReadButton.Name = "ReadButton"
+        Me.ReadButton.Size = New System.Drawing.Size(147, 23)
+        Me.ReadButton.TabIndex = 8
+        Me.ReadButton.Text = "Read"
+        Me.ReadButton.UseVisualStyleBackColor = True
         '
         'DataGridView1
         '
@@ -130,22 +131,32 @@ Partial Class Form1
         '
         'ButtonUpdate
         '
-        Me.ButtonUpdate.Location = New System.Drawing.Point(319, 383)
+        Me.ButtonUpdate.Location = New System.Drawing.Point(201, 317)
         Me.ButtonUpdate.Name = "ButtonUpdate"
         Me.ButtonUpdate.Size = New System.Drawing.Size(147, 23)
         Me.ButtonUpdate.TabIndex = 11
         Me.ButtonUpdate.Text = "Update (Modify Existing Data)"
         Me.ButtonUpdate.UseVisualStyleBackColor = True
         '
+        'DeLeteButton
+        '
+        Me.DeLeteButton.Location = New System.Drawing.Point(201, 346)
+        Me.DeLeteButton.Name = "DeLeteButton"
+        Me.DeLeteButton.Size = New System.Drawing.Size(147, 23)
+        Me.DeLeteButton.TabIndex = 12
+        Me.DeLeteButton.Text = "Delete"
+        Me.DeLeteButton.UseVisualStyleBackColor = True
+        '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.Controls.Add(Me.DeLeteButton)
         Me.Controls.Add(Me.ButtonUpdate)
         Me.Controls.Add(Me.TextBoxHiddenID)
         Me.Controls.Add(Me.DataGridView1)
-        Me.Controls.Add(Me.Button2)
+        Me.Controls.Add(Me.ReadButton)
         Me.Controls.Add(Me.Button1)
         Me.Controls.Add(Me.TextBoxEmail)
         Me.Controls.Add(Me.Label3)
@@ -170,8 +181,9 @@ Partial Class Form1
     Friend WithEvents TextBoxEmail As TextBox
     Friend WithEvents Label3 As Label
     Friend WithEvents Button1 As Button
-    Friend WithEvents Button2 As Button
+    Friend WithEvents ReadButton As Button
     Friend WithEvents DataGridView1 As DataGridView
     Friend WithEvents TextBoxHiddenID As TextBox
     Friend WithEvents ButtonUpdate As Button
+    Friend WithEvents DeLeteButton As Button
 End Class

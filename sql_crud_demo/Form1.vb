@@ -42,8 +42,8 @@ Public Class Form1
         End Try
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Dim query As String = "SELECT * FROM crud_demo_db.students_tbl;"
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles ReadButton.Click
+        Dim query As String = "SELECT * FROM crud_demo_db.students_tbl WHERE IS_DELETED =0;"
         Try
             Using Conn As MySqlConnection = New MySqlConnection("server=localhost;userid=root;password=root;database=crud_demo_db;")
                 Dim adapter As New MySqlDataAdapter(query, Conn)
@@ -52,7 +52,7 @@ Public Class Form1
 
                 DataGridView1.DataSource = table
                 DataGridView1.Columns("ID").Visible = False
-
+                DataGridView1.Columns("IS_DELETED").Visible = False
             End Using
 
 
@@ -76,8 +76,56 @@ Public Class Form1
         Dim query As String = "UPDATE `crud_demo_db`.`students_tbl` 
 SET `Name`=@name,
 `Email`=@email, 
-`Age`=@age, 
+`Age`=@age
 WHERE (`ID`=@id);"
+        Try
+            Using Conn As MySqlConnection = New MySqlConnection("server=localhost;userid=root;password=root;database=crud_demo_db;")
 
+                Conn.Open()
+                Using cmd As New MySqlCommand(query, Conn)
+                    cmd.Parameters.AddWithValue("@id", CInt(TextBoxHiddenID.Text))
+                    cmd.Parameters.AddWithValue("@name", TextBoxName.Text)
+                    cmd.Parameters.AddWithValue("@email", TextBoxEmail.Text)
+                    cmd.Parameters.AddWithValue("@age", CInt(TextBoxAge.Text))
+                    cmd.ExecuteNonQuery()
+                    MessageBox.Show("Record Updated Successfully")
+                    TextBoxName.Clear()
+                    TextBoxAge.Clear()
+                    TextBoxEmail.Clear()
+                    TextBoxHiddenID.Clear()
+                End Using
+            End Using
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
+
+    End Sub
+
+    Private Sub DeleteButton_Click(sender As Object, e As EventArgs) Handles DeLeteButton.Click
+        ' Dim query As String = " DELETE FROM `crud_demo_db`.`students_tbl` WHERE (`ID` = @id);"
+        Dim query As String = " UPDATE `crud_demo_db`.`students_tbl`
+          SET IS_DELETED = 1 
+        WHERE (`ID` = @id);"
+        Try
+            Using Conn As MySqlConnection = New MySqlConnection("server=localhost;userid=root;password=root;database=crud_demo_db;")
+
+
+                Conn.Open()
+                Using cmd As New MySqlCommand(query, Conn)
+                    cmd.Parameters.AddWithValue("@id", CInt(TextBoxHiddenID.Text))
+                    cmd.Parameters.AddWithValue("@name", TextBoxName.Text)
+                    cmd.Parameters.AddWithValue("@email", TextBoxEmail.Text)
+                    cmd.Parameters.AddWithValue("@age", CInt(TextBoxAge.Text))
+                    cmd.ExecuteNonQuery()
+                    MessageBox.Show("Record Deleted Successfully")
+                    TextBoxName.Clear()
+                    TextBoxAge.Clear()
+                    TextBoxEmail.Clear()
+                    TextBoxHiddenID.Clear()
+                End Using
+            End Using
+        Catch ex As Exception
+            MsgBox(ex.Message)
+        End Try
     End Sub
 End Class
